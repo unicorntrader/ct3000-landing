@@ -1,0 +1,93 @@
+/* ============================================================
+   Fold theme for inner pages (FAQ, Mentorship, Blog, posts, legal).
+   Loaded AFTER each page's inline <style>, so it overrides it.
+   Palette variables only (see styles.css).
+   ============================================================ */
+:root { --t-card-sh: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 10px 30px color-mix(in srgb, var(--ink) 8%, transparent); }
+body { background-color: var(--gray-50) !important; background-image: linear-gradient(var(--gray-200) 1px, transparent 1px), linear-gradient(90deg, var(--gray-200) 1px, transparent 1px) !important; background-size: 32px 32px !important; }
+
+.eyebrow, .section-eyebrow, .article-head .eyebrow, .blog-head .eyebrow, .faq-head .eyebrow { display: inline-flex !important; padding: 6px 12px !important; border-radius: 999px; background: var(--white); border: 1px solid var(--gray-200); font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; margin-bottom: 22px !important; }
+
+.cta-primary {
+  background: var(--blue-600) !important; color: var(--white) !important;
+  border: 2px solid var(--blue-600) !important; border-radius: 14px !important;
+  padding: 13px 26px !important; font-weight: 600 !important;
+  box-shadow: 0 5px 0 var(--blue-800) !important; transition: all .35s ease !important; transform: none !important;
+}
+.cta-primary:hover { background: transparent !important; color: var(--blue-600) !important; box-shadow: 0 2px 0 var(--blue-800) !important; transform: translateY(3px) !important; }
+.cta-outline {
+  background: var(--white) !important; color: var(--ink) !important;
+  border: 2px solid var(--gray-300) !important; border-radius: 14px !important;
+  padding: 13px 26px !important; font-weight: 600 !important;
+}
+.cta-outline:hover { background: var(--ink) !important; color: var(--white) !important; border-color: var(--ink) !important; }
+a { color: var(--blue-600); }
+
+.faq-head, .blog-head, .mentorship-head, .doc-head { text-align: center !important; }
+.faq-head h1, .blog-head h1, .mentorship-head h1, .doc-head h1, .article-head h1 {
+  font-weight: 700 !important; letter-spacing: -0.045em !important; line-height: 0.95 !important;
+}
+.faq-head h1, .blog-head h1, .mentorship-head h1, .doc-head h1 { font-size: clamp(48px, 8.6vw, 108px) !important; margin-bottom: 20px !important; }
+.faq-head p, .blog-head p, .mentorship-head p { margin: 0 auto !important; font-size: 18px !important; color: var(--gray-600) !important; max-width: 560px !important; }
+
+/* FAQ */
+.faq { padding-top: clamp(56px, 8vw, 96px) !important; }
+.faq .wrap { max-width: 840px !important; }
+.faq-head { margin-bottom: clamp(48px, 7vw, 80px) !important; }
+.faq-category { color: var(--ink) !important; font-size: clamp(22px, 2.6vw, 30px) !important; font-weight: 700 !important; letter-spacing: -0.025em !important; margin: clamp(48px, 7vw, 72px) 0 18px !important; }
+.faq-category:first-of-type { margin-top: 0 !important; }
+.faq-item { background: var(--white) !important; border: 1px solid var(--gray-200) !important; border-radius: 18px !important; box-shadow: var(--t-card-sh); margin-bottom: 12px !important; }
+.faq-question { padding: 20px 24px !important; font-size: 16.5px !important; font-weight: 600 !important; }
+.faq-question .plus { width: 30px; height: 30px; border-radius: 8px; background: var(--gray-100); display: grid; place-items: center; color: var(--ink) !important; font-size: 17px !important; }
+.faq-item.expanded .faq-question .plus { background: var(--blue-600); color: var(--white) !important; }
+.faq-answer { padding: 0 24px 22px !important; font-size: 15.5px !important; color: var(--gray-600) !important; line-height: 1.65 !important; }
+.faq-foot { text-align: center !important; margin-top: 56px !important; }
+
+/* Blog index */
+.blog-wrap { max-width: 1160px !important; }
+.blog-head { padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 64px) !important; }
+.blog-section-head { text-align: center; margin: clamp(56px, 8vw, 88px) 0 28px !important; }
+.blog-section:first-child .blog-section-head { margin-top: 0 !important; }
+.blog-section-head h2 { font-size: clamp(26px, 3.4vw, 40px) !important; font-weight: 700 !important; letter-spacing: -0.03em !important; }
+.blog-section-head p { color: var(--gray-500) !important; margin-top: 6px !important; }
+.blog-grid { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 20px !important; }
+.blog-card { flex-direction: column !important; background: var(--white) !important; border: 1px solid var(--gray-200) !important; border-radius: 18px !important; box-shadow: var(--t-card-sh) !important; }
+.blog-card:hover { transform: translateY(-4px) !important; border-color: var(--blue-600) !important; }
+.blog-card-cover { width: 100% !important; height: 200px !important; min-height: 0 !important; display: flex !important; }
+.blog-card-cover > .cover-mockup { flex: 1; height: auto !important; }
+.blog-card-body { padding: 22px 26px 26px !important; }
+.blog-card h3 { font-size: 21px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.blog-card p { color: var(--gray-600) !important; font-size: 15px !important; }
+.blog-card .read-link { color: var(--blue-600) !important; font-weight: 600 !important; }
+@media (max-width: 760px) { .blog-grid { grid-template-columns: 1fr; } }
+
+/* Blog post */
+.back-to-blog { text-align: center !important; color: var(--blue-600) !important; padding-top: clamp(40px, 6vw, 64px) !important; }
+.article-head { text-align: center !important; padding: 18px 0 44px !important; max-width: 860px !important; }
+.article-head h1 { font-size: clamp(36px, 5.6vw, 64px) !important; max-width: none !important; }
+.article-cover { max-width: 860px !important; border-radius: 18px !important; border: 1px solid var(--gray-200); margin-bottom: 64px !important; }
+.article-body h2 { font-size: clamp(22px, 2.4vw, 28px) !important; font-weight: 700 !important; letter-spacing: -0.025em !important; margin: 48px 0 16px !important; }
+.article-body blockquote { background: var(--white) !important; border: 2px solid var(--ink) !important; border-radius: 18px !important; font-style: normal !important; font-size: 20px !important; font-weight: 500; line-height: 1.45; padding: 24px 28px !important; }
+.article-cta { max-width: 860px !important; background: var(--white) !important; border: 1px solid var(--gray-200) !important; border-radius: 18px !important; box-shadow: var(--t-card-sh); padding: clamp(36px, 5vw, 56px) !important; margin-bottom: 96px !important; }
+.article-cta h3 { color: var(--ink) !important; font-size: clamp(24px, 3vw, 34px) !important; font-weight: 700 !important; letter-spacing: -0.03em; }
+.article-cta p { color: var(--gray-600) !important; font-size: 16px !important; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* Mentorship */
+.mentorship { padding-top: clamp(56px, 8vw, 96px) !important; background: transparent !important; }
+.mentorship-tiers { gap: 20px !important; }
+.mentorship-tier { background: var(--white) !important; border: 1px solid var(--gray-200) !important; border-radius: 18px !important; box-shadow: var(--t-card-sh); padding: clamp(28px, 3.4vw, 40px) !important; }
+.mentorship-tier .tier-name { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600 !important; color: var(--blue-600) !important; }
+.mentorship-tier .tier-price { font-size: clamp(38px, 4.4vw, 52px) !important; font-weight: 700 !important; letter-spacing: -0.04em !important; }
+.mentorship-tier.pro { background: var(--blue-900) !important; border-color: var(--blue-900) !important; }
+.mentorship-tier.pro .tier-name { color: var(--blue-200) !important; }
+.mentorship-pillars { gap: 16px !important; }
+.mentorship-pillar { background: var(--white); border: 1px solid var(--gray-200); border-radius: 18px; padding: 26px 24px; box-shadow: var(--t-card-sh); }
+.mentorship-blog-link { background: var(--white) !important; border: 2px solid var(--gray-300) !important; border-radius: 14px !important; color: var(--ink) !important; font-weight: 600 !important; }
+.mentorship-blog-link:hover { background: var(--ink) !important; color: var(--white) !important; border-color: var(--ink) !important; transform: none !important; }
+
+/* Legal */
+.doc-head { padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 48px) 48px !important; }
+.doc-body { background: var(--white); border: 1px solid var(--gray-200); border-radius: 18px; box-shadow: var(--t-card-sh); padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 48px) !important; margin-bottom: 96px !important; }
+.doc-body h2 { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.doc-warning { border-radius: 12px !important; }
+.back-link { margin-bottom: 40px !important; }
