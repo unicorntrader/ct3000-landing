@@ -96,6 +96,10 @@
     .sl-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto 1fr auto; border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden; }
     .slc { display: grid; grid-row: span 3; grid-template-rows: subgrid; border-right: 1px solid var(--gray-300); transition: background .35s; }
     .slc:last-child { border-right: 0; }
+    a.slc, a.slc:hover { color: var(--ink); text-decoration: none; }
+    .slc h3 { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color .25s; }
+    .slc:hover h3, .slc:focus-visible h3 { text-decoration-color: currentColor; }
+    .slc .go { font-size: 13px; color: var(--gray-500); margin-top: 10px; display: inline-block; }
     .slc .top { padding: 18px 18px 0; }
     .slc .k { font-size: 13px; color: var(--gray-500); }
     .slc h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 4px; }
@@ -292,31 +296,31 @@
       <div class="w">
         <h2 class="reveal">Streamline your trading.<br>Save time.</h2>
         <div class="sl-grid reveal">
-          <div class="slc on">
-            <div class="top"><div class="k">Sync</div><h3>IBKR sync</h3><p class="d">Every fill is pulled in from IBKR and matched into a trade. Nothing to type.</p></div>
+          <a class="slc on" href="/blog-connecting-ibkr">
+            <div class="top"><div class="k">Sync</div><h3>IBKR sync</h3><p class="d">Every fill is pulled in from IBKR and matched into a trade. Nothing to type.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g stroke-dasharray="2 6"><path d="M6 24h54"/><path d="M6 44h54"/><path d="M6 64h54"/><path d="M6 84h54"/></g><path d="M60 24c20 0 20 30 34 30M60 44c14 0 14 10 34 10M60 64c14 0 14-10 34-10M60 84c20 0 20-30 34-30"/><rect x="94" y="40" width="22" height="28" rx="4" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Typing trades in</b><b>CSV exports</b></div>
-          </div>
-          <div class="slc">
-            <div class="top"><div class="k">Chart</div><h3>Session charts</h3><p class="d">Each closed trade comes with its chart and your fills marked on it.</p></div>
+          </a>
+          <a class="slc" href="/faq#screenshots">
+            <div class="top"><div class="k">Chart</div><h3>Session charts</h3><p class="d">Each closed trade comes with its chart and your fills marked on it.</p><span class="go">See the FAQ →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="8" y="14" width="104" height="92" rx="6"/><g stroke-width="2"><path d="M24 70v18M38 62v20M52 54v18M66 46v18M80 36v20M94 30v16"/></g><g fill="currentColor" stroke="none"><rect x="21" y="74" width="6" height="8"/><rect x="35" y="66" width="6" height="10"/><rect x="49" y="58" width="6" height="8"/><rect x="63" y="50" width="6" height="9"/><rect x="77" y="40" width="6" height="10"/><rect x="91" y="33" width="6" height="8"/></g><circle cx="38" cy="70" r="6" fill="var(--white)"/><circle cx="80" cy="44" r="6" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Screenshot folders</b></div>
-          </div>
-          <div class="slc">
-            <div class="top"><div class="k">Flag</div><h3>Auto-flags</h3><p class="d">Set your risk limits once. Trades that break them get tagged for you.</p></div>
+          </a>
+          <a class="slc" href="/blog-trading-profile">
+            <div class="top"><div class="k">Flag</div><h3>Auto-flags</h3><p class="d">Set your risk limits once. Trades that break them get tagged for you.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26h44l44 44-34 34-54-54V26Z" fill="none"/><path d="M26 34h30l38 38-22 22-46-46V34Z" stroke-dasharray="2 5"/><circle cx="36" cy="42" r="6" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Checking rules by hand</b></div>
-          </div>
-          <div class="slc">
-            <div class="top"><div class="k">Review</div><h3>Weekly Review</h3><p class="d">Your week builds itself: KPIs, best and worst trades, an open box for notes.</p></div>
+          </a>
+          <a class="slc" href="/blog-weekly-review">
+            <div class="top"><div class="k">Review</div><h3>Weekly Review</h3><p class="d">Your week builds itself: KPIs, best and worst trades, an open box for notes.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="currentColor"><g opacity=".35"><circle cx="14.0" cy="20" r="2.4"/><circle cx="29.3" cy="20" r="2.4"/><circle cx="44.6" cy="20" r="2.4"/><circle cx="59.9" cy="20" r="2.4"/><circle cx="75.2" cy="20" r="2.4"/><circle cx="90.5" cy="20" r="2.4"/><circle cx="105.8" cy="20" r="2.4"/><circle cx="14.0" cy="36" r="2.4"/><circle cx="29.3" cy="36" r="2.4"/><circle cx="44.6" cy="36" r="2.4"/><circle cx="59.9" cy="36" r="2.4"/><circle cx="75.2" cy="36" r="2.4"/><circle cx="90.5" cy="36" r="2.4"/><circle cx="105.8" cy="36" r="2.4"/><circle cx="14.0" cy="52" r="2.4"/><circle cx="29.3" cy="52" r="2.4"/><circle cx="44.6" cy="52" r="2.4"/><circle cx="59.9" cy="52" r="2.4"/><circle cx="75.2" cy="52" r="2.4"/><circle cx="90.5" cy="52" r="2.4"/><circle cx="105.8" cy="52" r="2.4"/><circle cx="14.0" cy="84" r="2.4"/><circle cx="29.3" cy="84" r="2.4"/><circle cx="44.6" cy="84" r="2.4"/><circle cx="59.9" cy="84" r="2.4"/><circle cx="75.2" cy="84" r="2.4"/><circle cx="90.5" cy="84" r="2.4"/><circle cx="105.8" cy="84" r="2.4"/><circle cx="14.0" cy="100" r="2.4"/><circle cx="29.3" cy="100" r="2.4"/><circle cx="44.6" cy="100" r="2.4"/><circle cx="59.9" cy="100" r="2.4"/><circle cx="75.2" cy="100" r="2.4"/><circle cx="90.5" cy="100" r="2.4"/><circle cx="105.8" cy="100" r="2.4"/></g><rect x="6" y="60" width="108" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.0" cy="72" r="3.5"/><circle cx="29.3" cy="72" r="3.5"/><circle cx="44.6" cy="72" r="3.5"/><circle cx="59.9" cy="72" r="3.5"/><circle cx="75.2" cy="72" r="3.5"/><circle cx="90.5" cy="72" r="2.4"/><circle cx="105.8" cy="72" r="2.4"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Spreadsheet recaps</b><b>Sunday catch-up</b></div>
-          </div>
-          <div class="slc">
-            <div class="top"><div class="k">Spot</div><h3>Callouts</h3><p class="d">Your history gets scanned for patterns worth a second look, with something to try.</p></div>
+          </a>
+          <a class="slc" href="/blog-callouts">
+            <div class="top"><div class="k">Spot</div><h3>Callouts</h3><p class="d">Your history gets scanned for patterns worth a second look, with something to try.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="60" cy="60" r="52" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="10" fill="currentColor"/><path d="M60 60 100 22" stroke-linecap="round"/><circle cx="100" cy="22" r="4" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Pivot tables</b><b>Gut feel</b></div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
