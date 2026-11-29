@@ -48,28 +48,30 @@
     .hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 600; line-height: 1.02; max-width: 13em; margin: 0 auto; }
     .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 520px; margin: 20px auto 28px; }
     .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .cluster { position: relative; max-width: 980px; margin: 64px auto 0; height: 380px; }
+    .cluster { position: relative; max-width: 980px; margin: 64px auto 0; height: 310px; }
     .ui { position: absolute; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; box-shadow: var(--sh); padding: 16px; text-align: left; font-size: 13px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
     .cluster:hover .ui.a { transform: translate(-10px, -6px) rotate(-1.5deg); }
     .cluster:hover .ui.c { transform: translate(10px, -6px) rotate(1.5deg); }
     .ui h5 { font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-    .ui .r { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--gray-100); }
-    .ui .r:last-child { border: 0; }
+    .ui .row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--gray-100); }
+    .ui .row:last-child { border: 0; }
     .ui.a { left: 0; top: 40px; width: 300px; }
     .ui.b { left: 50%; translate: -50% 0; top: 0; width: 360px; z-index: 2; }
     .ui.c { right: 0; top: 60px; width: 280px; }
     .tg { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; display: inline-block; }
     .tg.c { background: var(--cyan-200); } .tg.v { background: var(--violet-200); } .tg.g { background: var(--green-200); } .tg.r { background: var(--rose-200); } .tg.a { background: var(--amber-200); }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .cap { font-size: 40px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
     @media (max-width: 860px) { .cluster { height: auto; display: grid; gap: 14px; } .ui { position: static; width: auto !important; translate: none !important; } .ui.a, .ui.c { display: none; } }
 
     .cov h2 { text-align: center; font-size: clamp(32px, 4.6vw, 54px); font-weight: 600; margin-bottom: 40px; }
     .cov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .cv { border-radius: 20px; padding: 22px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .3s; }
+    .cv { border-radius: 20px; padding: 22px; min-height: 168px; gap: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .3s; }
     .cv:hover { transform: translateY(-4px); }
     .cv h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
     .cv p { font-size: 14px; }
-    .cv .ico { font-size: 26px; }
+    .cv .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--white); display: grid; place-items: center; color: var(--ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent); }
+    .cv .ico svg { width: 22px; height: 22px; }
     @media (max-width: 860px) { .cov-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .cov-grid { grid-template-columns: 1fr; } }
 
@@ -155,21 +157,21 @@
         <div class="cluster reveal">
           <div class="ui a">
             <h5><span>Setups</span><span class="muted">WR · net</span></h5>
-            <div class="r"><span class="tg c">Breakout</span><span>67% · <span class="pos">+$2,340</span></span></div>
-            <div class="r"><span class="tg g">Trend continuation</span><span>80% · <span class="pos">+$1,760</span></span></div>
-            <div class="r"><span class="tg v">Reversal</span><span>50% · <span class="pos">+$120</span></span></div>
-            <div class="r"><span class="tg r">FOMO entry</span><span>0% · <span class="neg">−$620</span></span></div>
+            <div class="row"><span class="tg c">Breakout</span><span>67% · <span class="pos">+$2,340</span></span></div>
+            <div class="row"><span class="tg g">Trend continuation</span><span>80% · <span class="pos">+$1,760</span></span></div>
+            <div class="row"><span class="tg v">Reversal</span><span>50% · <span class="pos">+$120</span></span></div>
+            <div class="row"><span class="tg r">FOMO entry</span><span>0% · <span class="neg">−$620</span></span></div>
           </div>
           <div class="ui b">
             <h5><span><b style="font-size:17px">NVDA</b> <span class="tg g">LONG</span></span><span class="muted">Closed · 3h</span></h5>
             <div class="cap">37.5%</div><span class="muted">captured · move 8.00 · you traded 113 → 116</span>
-            <svg viewBox="0 0 320 100" style="width:100%;margin:12px 0"><line x1="0" y1="92" x2="320" y2="8" stroke="var(--gray-300)" stroke-width="2" stroke-dasharray="5 5"/><rect x="120" y="0" width="120" height="100" fill="var(--blue-50)"/><line x1="120" y1="60" x2="240" y2="29" stroke="var(--blue-600)" stroke-width="3"/><circle cx="120" cy="60" r="5" fill="var(--blue-600)"/><circle cx="240" cy="29" r="5" fill="var(--blue-600)"/></svg>
-            <span class="tg a">Entry · Late</span> <span class="tg a">Exit · Early</span> <span class="tg r">Chased</span>
+            <svg viewBox="0 0 320 110" style="width:100%;margin:14px 0 12px;display:block" aria-hidden="true"><rect x="110" y="6" width="110" height="98" rx="6" fill="var(--blue-50)"/><line x1="0" y1="84" x2="320" y2="84" stroke="var(--gray-200)" stroke-dasharray="4 4"/><line x1="0" y1="20" x2="320" y2="20" stroke="var(--gray-200)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--gray-300)" stroke-width="2" stroke-linejoin="round" points="0,82 18,84 36,78 56,72 74,68 92,58 110,52"/><polyline fill="none" stroke="var(--blue-600)" stroke-width="2.5" stroke-linejoin="round" points="110,52 128,48 146,50 164,40 182,36 200,32 220,28"/><polyline fill="none" stroke="var(--gray-300)" stroke-width="2" stroke-linejoin="round" points="220,28 240,26 258,22 276,21 290,20 306,24 320,26"/><circle cx="110" cy="52" r="5" fill="var(--white)" stroke="var(--blue-600)" stroke-width="2.5"/><circle cx="220" cy="28" r="5" fill="var(--blue-600)"/><text x="316" y="96" text-anchor="end" font-size="9" fill="var(--gray-500)">low 109</text><text x="4" y="14" font-size="9" fill="var(--gray-500)">high 117</text></svg>
+            <div class="tags"><span class="tg a">Entry · Late</span><span class="tg a">Exit · Early</span><span class="tg r">Chased</span></div>
           </div>
           <div class="ui c">
             <h5><span>Callouts</span><span class="muted">2 signals</span></h5>
-            <div class="r"><span>AAPL: 75% win rate, 4 trades</span><span class="pos">+$1,880</span></div>
-            <div class="r"><span>Mondays, 6 trades</span><span class="neg">−$340</span></div>
+            <div class="row"><span>AAPL: 75% win rate, 4 trades</span><span class="pos">+$1,880</span></div>
+            <div class="row"><span>Mondays, 6 trades</span><span class="neg">−$340</span></div>
           </div>
         </div>
       </div>
@@ -179,12 +181,12 @@
       <div class="w">
         <h2 class="reveal">All your journal needs, covered</h2>
         <div class="cov-grid">
-          <div class="cv reveal" style="background:var(--blue-50)"><span class="ico">⇣</span><div><h3>IBKR sync</h3><p>Every fill, matched into a trade.</p></div></div>
-          <div class="cv reveal" style="background:var(--violet-200)"><span class="ico">◎</span><div><h3>Trade plans</h3><p>Entry, stop, target, size. Live R:R.</p></div></div>
-          <div class="cv reveal" style="background:var(--amber-100)"><span class="ico">%</span><div><h3>Capture</h3><p>How much of the move you kept.</p></div></div>
-          <div class="cv reveal" style="background:var(--green-100)"><span class="ico">☰</span><div><h3>Journal</h3><p>One scannable table, with charts and notes.</p></div></div>
-          <div class="cv reveal" style="background:var(--rose-200)"><span class="ico">!</span><div><h3>Callouts</h3><p>Eleven pattern checks on your own trades.</p></div></div>
-          <div class="cv reveal" style="background:var(--cyan-200)"><span class="ico">✎</span><div><h3>Weekly review</h3><p>Numbers beside notes. Saves as you type.</p></div></div>
+          <div class="cv reveal" style="background:var(--blue-50)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span><div><h3>IBKR sync</h3><p>Every fill, matched into a trade.</p></div></div>
+          <div class="cv reveal" style="background:var(--violet-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span><div><h3>Trade plans</h3><p>Entry, stop, target, size. Live R:R.</p></div></div>
+          <div class="cv reveal" style="background:var(--amber-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><div><h3>Capture</h3><p>How much of the move you kept.</p></div></div>
+          <div class="cv reveal" style="background:var(--green-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><div><h3>Journal</h3><p>One scannable table, with charts and notes.</p></div></div>
+          <div class="cv reveal" style="background:var(--rose-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span><div><h3>Callouts</h3><p>Eleven pattern checks on your own trades.</p></div></div>
+          <div class="cv reveal" style="background:var(--cyan-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></span><div><h3>Weekly review</h3><p>Numbers beside notes. Saves as you type.</p></div></div>
         </div>
       </div>
     </section>
@@ -215,7 +217,7 @@
             <div class="field"><span><b>May 7</b> AAPL <span class="tg g">trend</span></span><span class="pos">+$550</span></div>
             <div class="field"><span><b>May 6</b> TSLA <span class="tg c">breakout</span></span><span class="pos">+$540</span></div>
             <div class="field"><span><b>May 5</b> NVDA <span class="tg v">reversal</span></span><span class="pos">+$1,000</span></div>
-            <div class="field"><span><b>May 8</b> AMD <span class="tg a">never taken</span></span><span class="muted">$400</span></div>
+            <div class="field"><span><b>May 4</b> AMD <span class="tg a">never taken</span></span><span class="muted">$400</span></div>
           </div>
         </div>
         <div class="panel" style="background:var(--amber-200)">
