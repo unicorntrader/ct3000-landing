@@ -28,7 +28,6 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
   <style>
     body {
       font-family: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -39,14 +38,14 @@
       font-feature-settings: 'kern' 1, 'liga' 1, 'tnum' 1;
     }
     :root {
-      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --serif: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --shadow-sm: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 4px 14px color-mix(in srgb, var(--ink) 6%, transparent);
       --shadow-lg: 0 30px 80px color-mix(in srgb, var(--ink) 14%, transparent);
     }
     .wrap-s { max-width: 1160px; width: calc(100% - 2 * clamp(20px, 5vw, 48px)); margin: 0 auto; }
     section { padding: clamp(72px, 10vw, 140px) 0; }
-    .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; color: var(--ink); }
-    .h2s { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -0.025em; }
+    .serif { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .h2s { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.03em; }
     .h2s em { font-style: normal; color: var(--blue-600); }
     .lead { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.6; color: var(--ink); }
     .crumb { font-size: 14px; font-weight: 500; color: var(--gray-500); margin-bottom: 18px; display: inline-flex; gap: 6px; }
@@ -74,7 +73,7 @@
     .news { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 999px; background: color-mix(in srgb, var(--white) 75%, transparent); border: 1px solid var(--gray-200); font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 30px; backdrop-filter: blur(6px); }
     .news b { font-weight: 600; }
     .news .arr { width: 22px; height: 22px; border-radius: 50%; background: var(--gray-100); display: grid; place-items: center; font-size: 12px; }
-    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 10vw, 124px); line-height: 0.92; letter-spacing: -0.03em; }
+    .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(44px, 7.6vw, 92px); line-height: 1; letter-spacing: -0.035em; }
     .hero h1 .l2 { display: block; }
     .hero h1 em { font-style: normal; color: var(--blue-600); }
     .hero .lead { max-width: 520px; margin: 26px auto 30px; }
@@ -114,7 +113,7 @@
     .sb .tagdot { width: 8px; height: 8px; border-radius: 50%; }
     .main { padding: 22px 24px; }
     .main-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .main-top h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; }
+    .main-top h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
     .range { font-size: 12px; font-weight: 600; border: 1px solid var(--gray-200); border-radius: 8px; padding: 5px 10px; }
     .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
     .kpi { border: 1px solid var(--gray-200); border-radius: 14px; padding: 12px 14px; }
@@ -214,10 +213,10 @@
     /* ============ STORY ============ */
     .story { background: var(--blue-50); }
     .story-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-    .story blockquote { font-family: var(--serif); font-size: clamp(30px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.015em; margin: 8px 0 22px; }
+    .story blockquote { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.2; letter-spacing: -0.015em; margin: 8px 0 22px; }
     .story cite { font-style: normal; font-weight: 600; font-size: 15px; display: block; margin-bottom: 26px; }
     .story-card { background: var(--blue-900); color: var(--white); border-radius: 24px; padding: clamp(26px, 4vw, 40px); }
-    .story-card h3 { font-family: var(--serif); font-weight: 400; color: var(--white); font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; margin-bottom: 12px; }
+    .story-card h3 { font-family: var(--serif); font-weight: 600; color: var(--white); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.05; margin-bottom: 12px; }
     .story-card p { color: var(--blue-50); font-size: 15px; margin-bottom: 20px; }
     .story-card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .story-card .row span { border: 1px solid color-mix(in srgb, var(--white) 25%, transparent); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; }
