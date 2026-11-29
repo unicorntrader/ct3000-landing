@@ -39,7 +39,8 @@ def build_header(how_it_works_href, nav_current):
     links = f'''<a href="{how_it_works_href}">How it works</a>
         <a href="/faq"{faq_c}>FAQ</a>
         <a href="/blog"{blog_c}>Blog</a>
-        <a href="/mentorship"{ment_c}>Mentorship</a>
+        <a href="/mentorship"{ment_c}>Mentorship</a>'''
+    actions = '''<a href="https://cotrader3000.com/" class="nav-login">Log in</a>
         <a href="https://cotrader3000.com/subscribe" class="nav-cta">Start free trial</a>'''
     return f'''<header class="site-header">
     <div class="wrap">
@@ -49,6 +50,9 @@ def build_header(how_it_works_href, nav_current):
       <nav class="site-nav">
         {links}
       </nav>
+      <div class="nav-actions">
+        {actions}
+      </div>
       <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -56,6 +60,7 @@ def build_header(how_it_works_href, nav_current):
     </div>
     <nav class="mobile-menu">
       {links}
+      {actions}
     </nav>
   </header>'''
 
