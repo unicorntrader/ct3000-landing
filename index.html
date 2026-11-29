@@ -91,6 +91,38 @@
     .note b { display: block; font-size: 11px; color: var(--amber-800); }
     @media (max-width: 860px) { .panel { grid-template-columns: 1fr; position: relative; top: auto !important; min-height: 0; } }
 
+    /* Streamline: boxed columns, folk "consolidate tools" style */
+    .sl h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; margin-bottom: 36px; padding-top: 22px; border-top: 1px solid var(--gray-300); }
+    .sl-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto 1fr auto; border: 1px solid var(--gray-300); border-radius: 4px; overflow: hidden; }
+    .slc { display: grid; grid-row: span 3; grid-template-rows: subgrid; border-right: 1px solid var(--gray-300); transition: background .35s; }
+    .slc:last-child { border-right: 0; }
+    .slc .top { padding: 18px 18px 0; }
+    .slc .k { font-size: 13px; color: var(--gray-500); }
+    .slc h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 4px; }
+    .slc .d { font-size: 14px; color: var(--gray-600); margin-top: 8px; line-height: 1.45; }
+    .slc .art { flex: 1; display: grid; place-items: center; padding: 26px 18px; min-height: 200px; color: var(--ink); }
+    .slc .art svg { width: 120px; height: 120px; overflow: visible; }
+    .slc .rep { border-top: 1px solid var(--gray-300); padding: 12px 18px; font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; align-content: flex-start; min-height: 66px; }
+    .slc .rep span { color: var(--gray-500); margin-right: 2px; }
+    .slc .rep b { font-weight: 500; background: var(--white); border: 1px solid var(--gray-200); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+    .slc:nth-child(1):hover, .slc:nth-child(1).on { background: var(--blue-50); }
+    .slc:nth-child(2):hover { background: var(--violet-200); }
+    .slc:nth-child(3):hover { background: var(--amber-100); }
+    .slc:nth-child(4):hover { background: var(--green-100); }
+    .slc:nth-child(5):hover { background: var(--rose-200); }
+    .sl-grid:hover .slc.on:not(:hover) { background: transparent; }
+    @media (max-width: 1000px) { .sl-grid { grid-template-columns: 1fr 1fr; } .slc { border-bottom: 1px solid var(--gray-300); } .slc:nth-child(2n) { border-right: 0; } .slc:nth-child(2n+1) { border-right: 1px solid var(--gray-300); } .slc:last-child { grid-column: 1 / -1; border-bottom: 0; border-right: 0; } }
+    @media (max-width: 560px) { .sl-grid { grid-template-columns: 1fr; } .slc, .slc:nth-child(2n+1) { border-right: 0; } .slc .art { min-height: 150px; padding: 18px; } .slc .art svg { width: 96px; height: 96px; } }
+
+    /* Testimonials list, folk "loved by" style. Hidden until there are 3+ quotes. */
+    .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--gray-300); margin-bottom: 20px; }
+    .tm { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--gray-200); }
+    .tm blockquote { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.015em; font-weight: 500; }
+    .tm .by { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .tm .by i { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 18px; flex-shrink: 0; }
+    .tm .by b { display: block; font-weight: 600; }
+    @media (max-width: 760px) { .tm { grid-template-columns: 1fr; gap: 16px; } }
+
     .q { text-align: center; }
     .q blockquote { font-size: clamp(24px, 3.2vw, 38px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.3; max-width: 860px; margin: 0 auto; }
     .q .who { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 600; }
@@ -250,6 +282,39 @@
       </div>
     </section>
 
+    <section class="sl">
+      <div class="w">
+        <h2 class="reveal">Streamline your trading.<br>Save time.</h2>
+        <div class="sl-grid reveal">
+          <div class="slc on">
+            <div class="top"><div class="k">Sync</div><h3>IBKR sync</h3><p class="d">Every fill is pulled in from IBKR and matched into a trade. Nothing to type.</p></div>
+            <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g stroke-dasharray="2 6"><path d="M6 24h54"/><path d="M6 44h54"/><path d="M6 64h54"/><path d="M6 84h54"/></g><path d="M60 24c20 0 20 30 34 30M60 44c14 0 14 10 34 10M60 64c14 0 14-10 34-10M60 84c20 0 20-30 34-30"/><rect x="94" y="40" width="22" height="28" rx="4" fill="currentColor"/></svg></div>
+            <div class="rep"><span>Replaces</span><b>Typing trades in</b><b>CSV exports</b></div>
+          </div>
+          <div class="slc">
+            <div class="top"><div class="k">Chart</div><h3>Session charts</h3><p class="d">Each closed trade comes with its chart and your fills marked on it.</p></div>
+            <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="8" y="14" width="104" height="92" rx="6"/><g stroke-width="2"><path d="M24 70v18M38 62v20M52 54v18M66 46v18M80 36v20M94 30v16"/></g><g fill="currentColor" stroke="none"><rect x="21" y="74" width="6" height="8"/><rect x="35" y="66" width="6" height="10"/><rect x="49" y="58" width="6" height="8"/><rect x="63" y="50" width="6" height="9"/><rect x="77" y="40" width="6" height="10"/><rect x="91" y="33" width="6" height="8"/></g><circle cx="38" cy="70" r="6" fill="var(--white)"/><circle cx="80" cy="44" r="6" fill="currentColor"/></svg></div>
+            <div class="rep"><span>Replaces</span><b>Screenshot folders</b></div>
+          </div>
+          <div class="slc">
+            <div class="top"><div class="k">Flag</div><h3>Auto-flags</h3><p class="d">Set your risk limits once. Trades that break them get tagged for you.</p></div>
+            <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26h44l44 44-34 34-54-54V26Z" fill="none"/><path d="M26 34h30l38 38-22 22-46-46V34Z" stroke-dasharray="2 5"/><circle cx="36" cy="42" r="6" fill="currentColor"/></svg></div>
+            <div class="rep"><span>Replaces</span><b>Checking rules by hand</b></div>
+          </div>
+          <div class="slc">
+            <div class="top"><div class="k">Review</div><h3>Weekly Review</h3><p class="d">Your week builds itself: KPIs, best and worst trades, an open box for notes.</p></div>
+            <div class="art"><svg viewBox="0 0 120 120" fill="currentColor"><g opacity=".35"><circle cx="14.0" cy="20" r="2.4"/><circle cx="29.3" cy="20" r="2.4"/><circle cx="44.6" cy="20" r="2.4"/><circle cx="59.9" cy="20" r="2.4"/><circle cx="75.2" cy="20" r="2.4"/><circle cx="90.5" cy="20" r="2.4"/><circle cx="105.8" cy="20" r="2.4"/><circle cx="14.0" cy="36" r="2.4"/><circle cx="29.3" cy="36" r="2.4"/><circle cx="44.6" cy="36" r="2.4"/><circle cx="59.9" cy="36" r="2.4"/><circle cx="75.2" cy="36" r="2.4"/><circle cx="90.5" cy="36" r="2.4"/><circle cx="105.8" cy="36" r="2.4"/><circle cx="14.0" cy="52" r="2.4"/><circle cx="29.3" cy="52" r="2.4"/><circle cx="44.6" cy="52" r="2.4"/><circle cx="59.9" cy="52" r="2.4"/><circle cx="75.2" cy="52" r="2.4"/><circle cx="90.5" cy="52" r="2.4"/><circle cx="105.8" cy="52" r="2.4"/><circle cx="14.0" cy="84" r="2.4"/><circle cx="29.3" cy="84" r="2.4"/><circle cx="44.6" cy="84" r="2.4"/><circle cx="59.9" cy="84" r="2.4"/><circle cx="75.2" cy="84" r="2.4"/><circle cx="90.5" cy="84" r="2.4"/><circle cx="105.8" cy="84" r="2.4"/><circle cx="14.0" cy="100" r="2.4"/><circle cx="29.3" cy="100" r="2.4"/><circle cx="44.6" cy="100" r="2.4"/><circle cx="59.9" cy="100" r="2.4"/><circle cx="75.2" cy="100" r="2.4"/><circle cx="90.5" cy="100" r="2.4"/><circle cx="105.8" cy="100" r="2.4"/></g><rect x="6" y="60" width="108" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.0" cy="72" r="3.5"/><circle cx="29.3" cy="72" r="3.5"/><circle cx="44.6" cy="72" r="3.5"/><circle cx="59.9" cy="72" r="3.5"/><circle cx="75.2" cy="72" r="3.5"/><circle cx="90.5" cy="72" r="2.4"/><circle cx="105.8" cy="72" r="2.4"/></svg></div>
+            <div class="rep"><span>Replaces</span><b>Spreadsheet recaps</b><b>Sunday catch-up</b></div>
+          </div>
+          <div class="slc">
+            <div class="top"><div class="k">Spot</div><h3>Callouts</h3><p class="d">Your history gets scanned for patterns worth a second look, with something to try.</p></div>
+            <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="60" cy="60" r="52" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="10" fill="currentColor"/><path d="M60 60 100 22" stroke-linecap="round"/><circle cx="100" cy="22" r="4" fill="currentColor"/></svg></div>
+            <div class="rep"><span>Replaces</span><b>Pivot tables</b><b>Gut feel</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="q">
       <div class="w reveal">
         <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
@@ -258,6 +323,31 @@
           <div><b>Level up with 1:1 mentorship</b><span class="muted">Psychology &amp; discipline · Risk &amp; sizing · Trade plan reviews</span></div>
           <a class="btn btn-l" href="/mentorship">Mentorship programs</a>
         </div>
+      </div>
+    </section>
+
+    <!--
+      TESTIMONIALS LIST (folk "Loved by" style). Hidden for now.
+      To go live: remove the `hidden` attribute below, and delete the single-quote
+      blockquote + .who in the section above (keep the mentorship card).
+      Add one .tm block per trader. Use their real words, unedited, and only with permission.
+      Initial tile colours to rotate: blue-50, violet-200, amber-100, green-100, rose-200, cyan-200.
+      Byline: first name, then trading style if they're happy to share it,
+      e.g. "Swing trader · US stocks" or "Day trader · futures".
+    -->
+    <section class="loved" hidden>
+      <div class="w">
+        <h2 class="reveal">Loved by traders</h2>
+        <div class="tm reveal">
+          <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
+          <div class="by"><i style="background:var(--violet-200)">N</i><div><b>Niklas</b><span class="muted">CoTrader user</span></div></div>
+        </div>
+        <!-- Template: copy this block for each new testimonial
+        <div class="tm reveal">
+          <blockquote>"Quote goes here."</blockquote>
+          <div class="by"><i style="background:var(--blue-50)">A</i><div><b>First name</b><span class="muted">Swing trader · US stocks</span></div></div>
+        </div>
+        -->
       </div>
     </section>
 
