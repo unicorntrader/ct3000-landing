@@ -116,6 +116,7 @@
 
     /* Testimonials list, folk "loved by" style. Hidden until there are 3+ quotes. */
     .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--gray-300); margin-bottom: 20px; }
+    .sample-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; margin-bottom: 8px; }
     .tm { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--gray-200); }
     .tm blockquote { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.015em; font-weight: 500; }
     .tm .by { display: flex; align-items: center; gap: 12px; font-size: 14px; }
@@ -319,39 +320,46 @@
       </div>
     </section>
 
-    <section class="q">
-      <div class="w reveal">
-        <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
-        <div class="who"><i>N</i>Niklas</div>
-        <div class="mentor">
-          <div><b>Level up with 1:1 mentorship</b><span class="muted">Psychology &amp; discipline · Risk &amp; sizing · Trade plan reviews</span></div>
-          <a class="btn btn-l" href="/mentorship">Mentorship programs</a>
-        </div>
-      </div>
-    </section>
-
     <!--
-      TESTIMONIALS LIST (folk "Loved by" style). Hidden for now.
-      To go live: remove the `hidden` attribute below, and delete the single-quote
-      blockquote + .who in the section above (keep the mentorship card).
-      Add one .tm block per trader. Use their real words, unedited, and only with permission.
+      TESTIMONIALS LIST (folk "Loved by" style).
+      TEST BRANCH ONLY: rows 2-5 are SAMPLE quotes written for layout testing.
+      They are not real customers. Replace them with real quotes (verbatim, with
+      permission) before this section goes to main, and remove the .sample-note line.
       Initial tile colours to rotate: blue-50, violet-200, amber-100, green-100, rose-200, cyan-200.
-      Byline: first name, then trading style if they're happy to share it,
-      e.g. "Swing trader · US stocks" or "Day trader · futures".
     -->
-    <section class="loved" hidden>
+    <section class="loved">
       <div class="w">
         <h2 class="reveal">Loved by traders</h2>
+        <p class="sample-note muted">Sample quotes for layout testing. Only Niklas is a real user.</p>
         <div class="tm reveal">
           <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
           <div class="by"><i style="background:var(--violet-200)">N</i><div><b>Niklas</b><span class="muted">CoTrader user</span></div></div>
         </div>
-        <!-- Template: copy this block for each new testimonial
         <div class="tm reveal">
-          <blockquote>"Quote goes here."</blockquote>
-          <div class="by"><i style="background:var(--blue-50)">A</i><div><b>First name</b><span class="muted">Swing trader · US stocks</span></div></div>
+          <blockquote>"I had a folder of chart screenshots I never opened again. Now every closed trade already has its chart with my fills on it, so I just look."</blockquote>
+          <div class="by"><i style="background:var(--blue-50)">M</i><div><b>Marco</b><span class="muted">Swing trader · US stocks</span></div></div>
         </div>
-        -->
+        <div class="tm reveal">
+          <blockquote>"Sunday used to mean two hours in a spreadsheet. The Weekly Review is ready when I sit down, and I spend that time writing about the week instead."</blockquote>
+          <div class="by"><i style="background:var(--amber-100)">S</i><div><b>Sofia</b><span class="muted">Day trader · options</span></div></div>
+        </div>
+        <div class="tm reveal">
+          <blockquote>"The Mondays callout stung. Six trades, all red, and I'd never noticed the pattern. I sit out the open on Mondays now."</blockquote>
+          <div class="by"><i style="background:var(--green-100)">J</i><div><b>James</b><span class="muted">Day trader · futures</span></div></div>
+        </div>
+        <div class="tm reveal">
+          <blockquote>"Seeing 37% captured on a trade I called a win changed how I think about exits. I hold the good ones longer and check my capture every week."</blockquote>
+          <div class="by"><i style="background:var(--rose-200)">L</i><div><b>Lena</b><span class="muted">Swing trader · ETFs</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="q" style="padding-top:0">
+      <div class="w reveal">
+        <div class="mentor">
+          <div><b>Level up with 1:1 mentorship</b><span class="muted">Psychology &amp; discipline · Risk &amp; sizing · Trade plan reviews</span></div>
+          <a class="btn btn-l" href="/mentorship">Mentorship programs</a>
+        </div>
       </div>
     </section>
 
