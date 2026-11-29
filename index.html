@@ -115,13 +115,14 @@
     @media (max-width: 560px) { .sl-grid { grid-template-columns: 1fr; } .slc, .slc:nth-child(2n+1) { border-right: 0; } .slc .art { min-height: 150px; padding: 18px; } .slc .art svg { width: 96px; height: 96px; } }
 
     /* Testimonials list, folk "loved by" style. Hidden until there are 3+ quotes. */
-    .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--gray-300); margin-bottom: 20px; }
+    .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--ink); margin-bottom: 28px; }
     .sample-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; margin-bottom: 8px; }
-    .tm { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--gray-200); }
-    .tm blockquote { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.015em; font-weight: 500; }
-    .tm .by { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-    .tm .by i { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 18px; flex-shrink: 0; }
-    .tm .by b { display: block; font-weight: 600; }
+    .tm { display: grid; grid-template-columns: minmax(0, 880px) 300px; justify-content: space-between; gap: 40px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--ink); }
+    .tm blockquote { font-size: clamp(20px, 2.3vw, 28px); line-height: 1.28; letter-spacing: -0.015em; font-weight: 400; }
+    .tm .by { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .tm .by .muted { color: var(--gray-600); }
+    .tm .by i { width: 64px; height: 64px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-weight: 500; font-size: 24px; flex-shrink: 0; }
+    .tm .by b { display: block; font-weight: 400; font-size: clamp(18px, 1.6vw, 21px); letter-spacing: -0.01em; margin-bottom: 2px; }
     @media (max-width: 760px) { .tm { grid-template-columns: 1fr; gap: 16px; } }
 
     .q { text-align: center; }
