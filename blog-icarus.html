@@ -54,7 +54,7 @@
        aspect-ratio + cover-fit (used on the other posts) would crop off
        either the sun or the feet. contain-fit inside the same blue-50
        card keeps the frame consistent while showing the whole image. */
-    .article-cover img { max-width: 100%; max-height: 520px; width: auto; height: auto; object-fit: contain; display: block; }
+    .article-cover img { max-width: 100%; width: calc(520px * 892 / 966); height: auto; aspect-ratio: 892 / 966; object-fit: contain; display: block; }
 
     .article-body { max-width: 680px; width: calc(100% - 2 * clamp(20px, 5vw, 48px)); margin: 0 auto; padding: 0 0 96px; font-size: 17px; color: var(--gray-700); line-height: 1.7; }
     .article-body strong { font-weight: 600; color: var(--ink); }
@@ -145,7 +145,7 @@
     </div>
 
     <div class="article-cover">
-      <img src="cover-icarus.png" alt="Icarus flying too close to the sun, wings melting" loading="lazy">
+      <img src="cover-icarus.webp" width="892" height="966" alt="Icarus flying too close to the sun, wings melting" fetchpriority="high">
     </div>
 
     <div class="article-body">
@@ -159,7 +159,7 @@
       <p>Icarus didn't ignore the warning out of carelessness. He ignored it because, for a while, it kept working. Every bit higher brought a better view and a stronger sense that he could handle it. By the time the wax gave way, he was already too high to recover. What actually took him down was a string of decisions that each felt fine on its own, each one nudging the ceiling up a little more, until there was no altitude left to fail safely from.</p>
 
       <div class="diagram">
-        <img src="diagram-icarus.png" alt="Icarus sitting calmly with his wings folded beside him, watching the market" loading="lazy">
+        <img src="diagram-icarus.webp" width="1228" height="748" alt="Icarus sitting calmly with his wings folded beside him, watching the market" loading="lazy">
       </div>
 
       <h2>What that looks like in a trading account</h2>

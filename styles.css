@@ -53,6 +53,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
+/* width/height attributes only reserve space; they must not stretch scaled images. Zero specificity. */
+:where(img[height]) { height: auto; }
 a { color: var(--blue-600); text-decoration: none; }
 a:hover { color: var(--blue-700); }
 button { cursor: pointer; font: inherit; border: 0; background: transparent; }

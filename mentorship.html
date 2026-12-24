@@ -84,13 +84,14 @@
     }
     /* Above-fold head: staggered load-in, same pattern as the hero. */
     @keyframes headReveal {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0.01; transform: translateY(18px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     .mentorship-head .section-eyebrow,
     .mentorship-head h1,
     .mentorship-head p {
-      opacity: 0;
+      /* .01, not 0: invisible to the eye, but the browser counts the text as painted. */
+      opacity: 0.01;
       animation: headReveal 0.7s ease forwards;
     }
     .mentorship-head .section-eyebrow { animation-delay: 0.05s; }
@@ -283,7 +284,7 @@
 
         <div class="mentorship-pillars" data-reveal>
           <div class="mentorship-pillar">
-            <img src="pillar-psychology.png" alt="" loading="lazy">
+            <img src="pillar-psychology.webp" width="240" height="240" alt="" loading="lazy">
             <h4>Psychology &amp; Discipline</h4>
             <ul>
               <li>Emotional control</li>
@@ -292,7 +293,7 @@
             </ul>
           </div>
           <div class="mentorship-pillar">
-            <img src="pillar-risk.png" alt="" loading="lazy">
+            <img src="pillar-risk.webp" width="240" height="240" alt="" loading="lazy">
             <h4>Risk &amp; Portfolio</h4>
             <ul>
               <li>Position sizing</li>
@@ -301,7 +302,7 @@
             </ul>
           </div>
           <div class="mentorship-pillar">
-            <img src="pillar-strategy.png" alt="" loading="lazy">
+            <img src="pillar-strategy.webp" width="240" height="240" alt="" loading="lazy">
             <h4>Strategy &amp; Execution</h4>
             <ul>
               <li>Repeatable process</li>
@@ -310,7 +311,7 @@
             </ul>
           </div>
           <div class="mentorship-pillar">
-            <img src="pillar-review.png" alt="" loading="lazy">
+            <img src="pillar-review.webp" width="240" height="240" alt="" loading="lazy">
             <h4>Review &amp; Improvement</h4>
             <ul>
               <li>Trade journaling</li>
