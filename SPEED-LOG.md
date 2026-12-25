@@ -14,7 +14,7 @@ Add a dated entry below with the results.
 ## 2026-12-24: first pass
 
 One run per page. "Local" is this folder served over HTTP/2 with brotli.
-Live "after" is not measured yet: the changes were not pushed at the time.
+Live "after" was measured on 2026-12-25, after the push (below the table).
 
 | Page | Live before | Local before | Local after | Layout shift | Weight, scrolled to bottom |
 |---|---|---|---|---|---|
@@ -35,6 +35,10 @@ Live "after" is not measured yet: the changes were not pushed at the time.
 | privacy | 1.46s | 1.34s | 1.32s | 0.000 → 0.000 | 102 → 102KB |
 | terms | 1.45s | 1.34s | 1.29s | 0.011 → 0.011 | 103 → 103KB |
 
+Live after (2026-12-25): all 16 pages under 2.5s, between 1.46s and 1.87s.
+blog-icarus 4.05s → 1.87s (layout shift 0.219 → 0), mentorship 2.98s → 1.46s, blog 1.72s → 1.79s, index 1.44s → 1.49s.
+Differences of a few hundredths of a second are run-to-run noise.
+
 ### What caused each change
 
 | Change | Effect |
@@ -43,7 +47,7 @@ Live "after" is not measured yet: the changes were not pushed at the time.
 | blog-icarus: space reserved for the main image (width, height, aspect-ratio) | Layout shift 0.219 → 0 |
 | mentorship: header fade-in starts at 1% opacity instead of 0, so the text counts as shown at first paint | LCP 2.84s → 1.28s |
 | All content images converted to WebP (e.g. largest diagram 206KB → 31KB) | Lighter pages |
-| Smaller copies for the Icarus blog card and the 18px logo | Lighter pages |
+| Smaller copies for the Icarus blog card (26KB) and the 18px logo | Lighter pages |
 | Width and height on content images, lazy loading below the fold | Stops images pushing text around |
 
 ### Notes for next time
