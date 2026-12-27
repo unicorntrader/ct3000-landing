@@ -171,7 +171,7 @@
       margin-bottom: 56px;
     }
     .mentorship-pillar img { width: 56px; height: 56px; margin-bottom: 16px; }
-    .mentorship-pillar h4 {
+    .mentorship-pillar h2 {
       font-size: 19px; font-weight: 700;
       color: var(--ink); margin-bottom: 12px;
     }
@@ -218,9 +218,11 @@
 
         </style>
   <link rel="stylesheet" href="/folk.css">
+  <noscript><style>.mentorship-tiers[data-reveal] .mentorship-tier, .mentorship-pillars[data-reveal] .mentorship-pillar, .mentorship-cta[data-reveal] { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
   <header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="wrap">
       <a href="/" class="brand">
         <svg viewBox="0 0 690 120.16" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CT3000">
@@ -234,7 +236,7 @@
           <path fill="#231f20" d="M664.72,3.75h-39c-11.35,0-20.58,9.23-20.58,20.58v71.52c0,11.35,9.23,20.58,20.58,20.58h39c11.35,0,20.58-9.23,20.58-20.58V24.32c0-11.35-9.23-20.58-20.58-20.58ZM663.64,27.98v64.21c0,1.42-1.16,2.57-2.57,2.57h-31.69c-1.42,0-2.57-1.16-2.57-2.57V27.98c0-1.42,1.16-2.57,2.57-2.57h31.69c1.42,0,2.57,1.16,2.57,2.57Z"/>
         </svg>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main">
         <a href="/#plans">How it works</a>
         <a href="/faq">FAQ</a>
         <a href="/blog">Blog</a>
@@ -249,7 +251,7 @@
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
-    <nav class="mobile-menu">
+    <nav class="mobile-menu" aria-label="Mobile">
       <a href="/#plans">How it works</a>
         <a href="/faq">FAQ</a>
         <a href="/blog">Blog</a>
@@ -259,7 +261,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="mentorship">
       <div class="wrap">
         <div class="mentorship-head">
@@ -286,7 +288,7 @@
         <div class="mentorship-pillars" data-reveal>
           <div class="mentorship-pillar">
             <img src="pillar-psychology.webp" width="240" height="240" alt="" loading="lazy">
-            <h4>Psychology &amp; Discipline</h4>
+            <h2>Psychology &amp; Discipline</h2>
             <ul>
               <li>Emotional control</li>
               <li>Decision patterns</li>
@@ -295,7 +297,7 @@
           </div>
           <div class="mentorship-pillar">
             <img src="pillar-risk.webp" width="240" height="240" alt="" loading="lazy">
-            <h4>Risk &amp; Portfolio</h4>
+            <h2>Risk &amp; Portfolio</h2>
             <ul>
               <li>Position sizing</li>
               <li>Capital allocation</li>
@@ -304,7 +306,7 @@
           </div>
           <div class="mentorship-pillar">
             <img src="pillar-strategy.webp" width="240" height="240" alt="" loading="lazy">
-            <h4>Strategy &amp; Execution</h4>
+            <h2>Strategy &amp; Execution</h2>
             <ul>
               <li>Repeatable process</li>
               <li>Entry &amp; exit rules</li>
@@ -313,7 +315,7 @@
           </div>
           <div class="mentorship-pillar">
             <img src="pillar-review.webp" width="240" height="240" alt="" loading="lazy">
-            <h4>Review &amp; Improvement</h4>
+            <h2>Review &amp; Improvement</h2>
             <ul>
               <li>Trade journaling</li>
               <li>Weekly reflections</li>
@@ -352,19 +354,19 @@
           <p>Know your edge.</p>
         </div>
         <div class="footer-col">
-          <h5>Links</h5>
+          <p class="footer-h">Links</p>
           <a href="/#plans">How it works</a>
           <a href="/faq">FAQ</a>
           <a href="/blog">Blog</a>
           <a href="/mentorship">Mentorship</a>
         </div>
         <div class="footer-col">
-          <h5>Legal</h5>
+          <p class="footer-h">Legal</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
         </div>
         <div class="footer-col">
-          <h5>Guides</h5>
+          <p class="footer-h">Guides</p>
           <a href="/blog">All guides</a>
           <a href="/blog-connecting-ibkr">Connecting IBKR</a>
           <a href="/blog-overtrading">Why traders overtrade</a>

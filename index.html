@@ -47,14 +47,14 @@
 
     .hero { text-align: center; padding-bottom: clamp(48px, 6vw, 80px); }
     .hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 600; line-height: 1.02; max-width: 13em; margin: 0 auto; }
-    .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 520px; margin: 20px auto 28px; }
+    .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 520px; margin: 20px auto 28px; text-wrap: balance; }
     .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .hero .price { font-size: 14px; color: var(--gray-600); margin: 16px auto 0; }
     .cluster { position: relative; max-width: 980px; margin: 64px auto 0; height: 310px; }
     .ui { position: absolute; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; box-shadow: var(--sh); padding: 16px; text-align: left; font-size: 13px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
     .cluster:hover .ui.a { transform: translate(-10px, -6px) rotate(-1.5deg); }
     .cluster:hover .ui.c { transform: translate(10px, -6px) rotate(1.5deg); }
-    .ui h5 { font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .ui .ui-h { font-size: 13px; font-weight: 700; letter-spacing: 0; margin-bottom: 10px; display: flex; justify-content: space-between; }
     .ui .row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--gray-100); }
     .ui .row:last-child { border: 0; }
     .ui.a { left: 0; top: 40px; width: 300px; }
@@ -75,7 +75,7 @@
     .cv .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--white); display: grid; place-items: center; color: var(--ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent); }
     .cv .ico svg { width: 22px; height: 22px; }
     @media (max-width: 860px) { .cov-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .cov-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .cov-grid { gap: 10px; } .cv { padding: 16px; gap: 18px; min-height: 0; border-radius: 16px; } .cv .ico { width: 38px; height: 38px; } .cv h3 { font-size: 17px; } }
 
     /* Sticky stacked panels */
     .stack { padding-top: 0; }
@@ -104,15 +104,15 @@
     a.slc, a.slc:hover { color: var(--ink); text-decoration: none; }
     .slc h3 { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color .25s; }
     .slc:hover h3, .slc:focus-visible h3 { text-decoration-color: currentColor; }
-    .slc .go { font-size: 13px; color: var(--gray-500); margin-top: 10px; display: inline-block; }
+    .slc .go { font-size: 13px; color: var(--gray-600); margin-top: 10px; display: inline-block; }
     .slc .top { padding: 18px 18px 0; }
-    .slc .k { font-size: 13px; color: var(--gray-500); }
+    .slc .k { font-size: 13px; color: var(--gray-600); }
     .slc h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-top: 4px; }
     .slc .d { font-size: 14px; color: var(--gray-600); margin-top: 8px; line-height: 1.45; }
     .slc .art { flex: 1; display: grid; place-items: center; padding: 26px 18px; min-height: 200px; color: var(--ink); }
     .slc .art svg { width: 120px; height: 120px; overflow: visible; }
     .slc .rep { border-top: 1px solid var(--gray-300); padding: 12px 18px; font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; align-content: flex-start; min-height: 66px; }
-    .slc .rep span { color: var(--gray-500); margin-right: 2px; }
+    .slc .rep span { color: var(--gray-600); margin-right: 2px; }
     .slc .rep b { font-weight: 500; background: var(--white); border: 1px solid var(--gray-200); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
     .slc:nth-child(1):hover, .slc:nth-child(1).on { background: var(--blue-50); }
     .slc:nth-child(2):hover { background: var(--violet-200); }
@@ -121,7 +121,15 @@
     .slc:nth-child(5):hover { background: var(--rose-200); }
     .sl-grid:hover .slc.on:not(:hover) { background: transparent; }
     @media (max-width: 1000px) { .sl-grid { grid-template-columns: 1fr 1fr; } .slc { border-bottom: 1px solid var(--gray-300); } .slc:nth-child(2n) { border-right: 0; } .slc:nth-child(2n+1) { border-right: 1px solid var(--gray-300); } .slc:last-child { grid-column: 1 / -1; border-bottom: 0; border-right: 0; } }
-    @media (max-width: 560px) { .sl-grid { grid-template-columns: 1fr; } .slc, .slc:nth-child(2n+1) { border-right: 0; } .slc .art { min-height: 150px; padding: 18px; } .slc .art svg { width: 96px; height: 96px; } }
+    @media (max-width: 560px) { .sl-grid { grid-template-columns: 1fr; } .slc, .slc:nth-child(2n+1) { border-right: 0; }
+      /* Compact rows on phones: text left, drawing right, "Replaces" underneath */
+      .sl-grid { grid-template-rows: none; }
+      .slc { grid-row: auto; grid-template-columns: 1fr 96px; grid-template-rows: auto auto; }
+      .slc .top { padding: 18px 0 16px 18px; }
+      .slc .art { min-height: 0; padding: 12px; } .slc .art svg { width: 64px; height: 64px; }
+      .slc .rep { grid-column: 1 / -1; min-height: 0; border-top: 0; padding: 0 18px 16px; }
+    }
+    @media (max-width: 560px) { section { padding: 56px 0; } .stack { padding-top: 0; } .cov { padding-top: 24px !important; } }
 
     /* Testimonials list, folk "loved by" style. */
     .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--ink); margin-bottom: 28px; }
@@ -151,9 +159,11 @@
     .slc.reveal { transition: opacity .8s ease, transform .8s ease, background .35s; }
     @media (prefers-reduced-motion: reduce) { .reveal, .slc.reveal { opacity: 1; transform: none; transition: none; } }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
   <header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="wrap">
       <a href="/" class="brand">
         <svg viewBox="0 0 690 120.16" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CT3000">
@@ -167,7 +177,7 @@
           <path fill="#231f20" d="M664.72,3.75h-39c-11.35,0-20.58,9.23-20.58,20.58v71.52c0,11.35,9.23,20.58,20.58,20.58h39c11.35,0,20.58-9.23,20.58-20.58V24.32c0-11.35-9.23-20.58-20.58-20.58ZM663.64,27.98v64.21c0,1.42-1.16,2.57-2.57,2.57h-31.69c-1.42,0-2.57-1.16-2.57-2.57V27.98c0-1.42,1.16-2.57,2.57-2.57h31.69c1.42,0,2.57,1.16,2.57,2.57Z"/>
         </svg>
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main">
         <a href="#plans">How it works</a>
         <a href="/faq">FAQ</a>
         <a href="/blog">Blog</a>
@@ -182,7 +192,7 @@
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
-    <nav class="mobile-menu">
+    <nav class="mobile-menu" aria-label="Mobile">
       <a href="#plans">How it works</a>
         <a href="/faq">FAQ</a>
         <a href="/blog">Blog</a>
@@ -192,7 +202,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="w">
         <h1>Build a trading process that holds up week after week</h1>
@@ -204,20 +214,20 @@
         <p class="price">7 days free, then $30/month. Cancel anytime.</p>
         <div class="cluster reveal">
           <div class="ui a">
-            <h5><span>Setups</span><span class="muted">WR · net</span></h5>
+            <div class="ui-h"><span>Setups</span><span class="muted">WR · net</span></div>
             <div class="row"><span class="tg c">Breakout</span><span>67% · <span class="pos">+$2,340</span></span></div>
             <div class="row"><span class="tg g">Trend continuation</span><span>80% · <span class="pos">+$1,760</span></span></div>
             <div class="row"><span class="tg v">Reversal</span><span>50% · <span class="pos">+$120</span></span></div>
             <div class="row"><span class="tg r">FOMO entry</span><span>0% · <span class="neg">−$620</span></span></div>
           </div>
           <div class="ui b">
-            <h5><span><b style="font-size:17px">NVDA</b> <span class="tg g">LONG</span></span><span class="muted">Closed · 3h</span></h5>
+            <div class="ui-h"><span><b style="font-size:17px">NVDA</b> <span class="tg g">LONG</span></span><span class="muted">Closed · 3h</span></div>
             <div class="cap">37.5%</div><span class="muted">captured · move 8.00 · you traded 113 → 116</span>
             <svg viewBox="0 0 320 110" style="width:100%;margin:14px 0 12px;display:block" aria-hidden="true"><rect x="110" y="6" width="110" height="98" rx="6" fill="var(--blue-50)"/><line x1="0" y1="84" x2="320" y2="84" stroke="var(--gray-200)" stroke-dasharray="4 4"/><line x1="0" y1="20" x2="320" y2="20" stroke="var(--gray-200)" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--gray-300)" stroke-width="2" stroke-linejoin="round" points="0,82 18,84 36,78 56,72 74,68 92,58 110,52"/><polyline fill="none" stroke="var(--blue-600)" stroke-width="2.5" stroke-linejoin="round" points="110,52 128,48 146,50 164,40 182,36 200,32 220,28"/><polyline fill="none" stroke="var(--gray-300)" stroke-width="2" stroke-linejoin="round" points="220,28 240,26 258,22 276,21 290,20 306,24 320,26"/><circle cx="110" cy="52" r="5" fill="var(--white)" stroke="var(--blue-600)" stroke-width="2.5"/><circle cx="220" cy="28" r="5" fill="var(--blue-600)"/><text x="316" y="96" text-anchor="end" font-size="9" fill="var(--gray-500)">low 109</text><text x="4" y="14" font-size="9" fill="var(--gray-500)">high 117</text></svg>
             <div class="tags"><span class="tg a">Entry · Late</span><span class="tg a">Exit · Early</span></div>
           </div>
           <div class="ui c">
-            <h5><span>Callouts</span><span class="muted">2 signals</span></h5>
+            <div class="ui-h"><span>Callouts</span><span class="muted">2 signals</span></div>
             <div class="row"><span>AAPL: 75% win rate, 4 trades</span><span class="pos">+$1,880</span></div>
             <div class="row"><span>Mondays, 6 trades</span><span class="neg">−$340</span></div>
           </div>
@@ -335,7 +345,7 @@
          Tile colours to rotate: blue-50, violet-200, amber-100, green-100, rose-200, cyan-200. -->
     <section class="loved">
       <div class="w">
-        <h2 class="reveal">Loved by traders</h2>
+        <h2 class="reveal">What a trader says</h2>
         <div class="tm reveal">
           <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
           <div class="by"><i style="background:var(--violet-200)">N</i><div><b>Niklas</b><span class="muted">CoTrader user</span></div></div>
@@ -380,19 +390,19 @@
           <p>Know your edge.</p>
         </div>
         <div class="footer-col">
-          <h5>Links</h5>
+          <p class="footer-h">Links</p>
           <a href="#plans">How it works</a>
           <a href="/faq">FAQ</a>
           <a href="/blog">Blog</a>
           <a href="/mentorship">Mentorship</a>
         </div>
         <div class="footer-col">
-          <h5>Legal</h5>
+          <p class="footer-h">Legal</p>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
         </div>
         <div class="footer-col">
-          <h5>Guides</h5>
+          <p class="footer-h">Guides</p>
           <a href="/blog">All guides</a>
           <a href="/blog-connecting-ibkr">Connecting IBKR</a>
           <a href="/blog-overtrading">Why traders overtrade</a>

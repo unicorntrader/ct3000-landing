@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Keeps the header and footer blocks byte-identical across all 13 pages.
+Keeps the header and footer blocks byte-identical across all 16 pages.
 
-This is NOT part of the deploy pipeline -- GitHub Pages still serves the
+This is NOT part of the deploy pipeline -- Vercel serves the
 committed HTML directly, unchanged. Run this locally after editing the
 header/footer template below, then commit the regenerated files like any
-other edit. It exists purely to stop the "fixed 12 of 13 files" class of
+other edit. It exists purely to stop the "fixed 15 of 16 files" class of
 bug (see DESIGN-SYSTEM.md "Known past bugs").
 
 Usage:
@@ -43,11 +43,12 @@ def build_header(how_it_works_href, nav_current):
     actions = '''<a href="https://cotrader3000.com/" class="nav-login">Log in</a>
         <a href="https://cotrader3000.com/subscribe" class="nav-cta">Start free trial</a>'''
     return f'''<header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="wrap">
       <a href="/" class="brand">
         {LOGO_SVG}
       </a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main">
         {links}
       </nav>
       <div class="nav-actions">
@@ -58,7 +59,7 @@ def build_header(how_it_works_href, nav_current):
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
       </button>
     </div>
-    <nav class="mobile-menu">
+    <nav class="mobile-menu" aria-label="Mobile">
       {links}
       {actions}
     </nav>
@@ -79,19 +80,19 @@ def build_footer(how_it_works_href, legal_current):
           <p>Know your edge.</p>
         </div>
         <div class="footer-col">
-          <h5>Links</h5>
+          <p class="footer-h">Links</p>
           <a href="{how_it_works_href}">How it works</a>
           <a href="/faq">FAQ</a>
           <a href="/blog">Blog</a>
           <a href="/mentorship">Mentorship</a>
         </div>
         <div class="footer-col">
-          <h5>Legal</h5>
+          <p class="footer-h">Legal</p>
           <a href="/privacy"{priv_c}>Privacy</a>
           <a href="/terms"{terms_c}>Terms</a>
         </div>
         <div class="footer-col">
-          <h5>Guides</h5>
+          <p class="footer-h">Guides</p>
           <a href="/blog">All guides</a>
           <a href="/blog-connecting-ibkr">Connecting IBKR</a>
           <a href="/blog-overtrading">Why traders overtrade</a>
