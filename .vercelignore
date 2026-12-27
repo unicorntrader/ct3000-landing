@@ -1,2 +1,4 @@
 scripts
-SPEED-LOG.md
+*.md
+sync-shared.py
+.DS_Store

@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="/logo-mark.png?v=4">
   <title>CT3000 - Know Your Edge</title>
   <meta name="description" content="Sync your IBKR trades, mark where each move started and ended, and see how much of it you actually captured. Journal, review, know your edge.">
+  <link rel="canonical" href="https://cotraderapp.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cotraderapp.com">
   <meta property="og:title" content="CoTrader 3000: trading made simpler">
@@ -48,6 +49,7 @@
     .hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 600; line-height: 1.02; max-width: 13em; margin: 0 auto; }
     .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 520px; margin: 20px auto 28px; }
     .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero .price { font-size: 14px; color: var(--gray-600); margin: 16px auto 0; }
     .cluster { position: relative; max-width: 980px; margin: 64px auto 0; height: 310px; }
     .ui { position: absolute; background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px; box-shadow: var(--sh); padding: 16px; text-align: left; font-size: 13px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
     .cluster:hover .ui.a { transform: translate(-10px, -6px) rotate(-1.5deg); }
@@ -121,9 +123,8 @@
     @media (max-width: 1000px) { .sl-grid { grid-template-columns: 1fr 1fr; } .slc { border-bottom: 1px solid var(--gray-300); } .slc:nth-child(2n) { border-right: 0; } .slc:nth-child(2n+1) { border-right: 1px solid var(--gray-300); } .slc:last-child { grid-column: 1 / -1; border-bottom: 0; border-right: 0; } }
     @media (max-width: 560px) { .sl-grid { grid-template-columns: 1fr; } .slc, .slc:nth-child(2n+1) { border-right: 0; } .slc .art { min-height: 150px; padding: 18px; } .slc .art svg { width: 96px; height: 96px; } }
 
-    /* Testimonials list, folk "loved by" style. Hidden until there are 3+ quotes. */
+    /* Testimonials list, folk "loved by" style. */
     .loved h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 600; line-height: 1; padding-top: 22px; border-top: 1px solid var(--ink); margin-bottom: 28px; }
-    .sample-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; margin-bottom: 8px; }
     .tm { display: grid; grid-template-columns: minmax(0, 880px) 300px; justify-content: space-between; gap: 40px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--ink); }
     .tm blockquote { font-size: clamp(20px, 2.3vw, 28px); line-height: 1.28; letter-spacing: -0.015em; font-weight: 400; }
     .tm .by { display: flex; align-items: center; gap: 16px; font-size: 14px; }
@@ -147,7 +148,8 @@
 
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    .slc.reveal { transition: opacity .8s ease, transform .8s ease, background .35s; }
+    @media (prefers-reduced-motion: reduce) { .reveal, .slc.reveal { opacity: 1; transform: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -199,6 +201,7 @@
           <a class="btn btn-d" href="https://cotrader3000.com/subscribe">Start free trial</a>
           <a class="btn btn-l" href="#plans">See how it works</a>
         </div>
+        <p class="price">7 days free, then $30/month. Cancel anytime.</p>
         <div class="cluster reveal">
           <div class="ui a">
             <h5><span>Setups</span><span class="muted">WR · net</span></h5>
@@ -258,7 +261,7 @@
             <ul><li>Session chart on every row</li><li>Your own screenshots</li><li>Missed trades priced</li></ul>
           </div>
           <div class="mock">
-            <div class="field"><span><b>May 8</b> SPY <span class="tg c">breakout</span></span><span class="pos">+$200</span></div>
+            <div class="field"><span><b>May 8</b> MSTR <span class="tg c">breakout</span></span><span class="pos">+$600</span></div>
             <div class="field"><span><b>May 7</b> AAPL <span class="tg g">trend</span></span><span class="pos">+$550</span></div>
             <div class="field"><span><b>May 6</b> TSLA <span class="tg c">breakout</span></span><span class="pos">+$540</span></div>
             <div class="field"><span><b>May 5</b> NVDA <span class="tg v">reversal</span></span><span class="pos">+$1,000</span></div>
@@ -298,28 +301,28 @@
     <section class="sl">
       <div class="w">
         <h2 class="reveal">Streamline your trading.<br>Save time.</h2>
-        <div class="sl-grid reveal">
-          <a class="slc on" href="/blog-connecting-ibkr">
+        <div class="sl-grid">
+          <a class="slc reveal on" href="/blog-connecting-ibkr">
             <div class="top"><div class="k">Sync</div><h3>IBKR sync</h3><p class="d">Every fill is pulled in from IBKR and matched into a trade. Nothing to type.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><g stroke-dasharray="2 6"><path d="M6 24h54"/><path d="M6 44h54"/><path d="M6 64h54"/><path d="M6 84h54"/></g><path d="M60 24c20 0 20 30 34 30M60 44c14 0 14 10 34 10M60 64c14 0 14-10 34-10M60 84c20 0 20-30 34-30"/><rect x="94" y="40" width="22" height="28" rx="4" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Typing trades in</b><b>CSV exports</b></div>
           </a>
-          <a class="slc" href="/faq#screenshots">
+          <a class="slc reveal" href="/faq#screenshots">
             <div class="top"><div class="k">Chart</div><h3>Session charts</h3><p class="d">Each closed trade comes with its chart and your fills marked on it.</p><span class="go">See the FAQ →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="8" y="14" width="104" height="92" rx="6"/><g stroke-width="2"><path d="M24 70v18M38 62v20M52 54v18M66 46v18M80 36v20M94 30v16"/></g><g fill="currentColor" stroke="none"><rect x="21" y="74" width="6" height="8"/><rect x="35" y="66" width="6" height="10"/><rect x="49" y="58" width="6" height="8"/><rect x="63" y="50" width="6" height="9"/><rect x="77" y="40" width="6" height="10"/><rect x="91" y="33" width="6" height="8"/></g><circle cx="38" cy="70" r="6" fill="var(--white)"/><circle cx="80" cy="44" r="6" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Screenshot folders</b></div>
           </a>
-          <a class="slc" href="/blog-trading-profile">
+          <a class="slc reveal" href="/blog-trading-profile">
             <div class="top"><div class="k">Flag</div><h3>Auto-flags</h3><p class="d">Set your risk limits once. Trades that break them get tagged for you.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26h44l44 44-34 34-54-54V26Z" fill="none"/><path d="M26 34h30l38 38-22 22-46-46V34Z" stroke-dasharray="2 5"/><circle cx="36" cy="42" r="6" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Checking rules by hand</b></div>
           </a>
-          <a class="slc" href="/blog-weekly-review">
+          <a class="slc reveal" href="/blog-weekly-review">
             <div class="top"><div class="k">Review</div><h3>Weekly Review</h3><p class="d">Your week builds itself: KPIs, best and worst trades, an open box for notes.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="currentColor"><g opacity=".35"><circle cx="14.0" cy="20" r="2.4"/><circle cx="29.3" cy="20" r="2.4"/><circle cx="44.6" cy="20" r="2.4"/><circle cx="59.9" cy="20" r="2.4"/><circle cx="75.2" cy="20" r="2.4"/><circle cx="90.5" cy="20" r="2.4"/><circle cx="105.8" cy="20" r="2.4"/><circle cx="14.0" cy="36" r="2.4"/><circle cx="29.3" cy="36" r="2.4"/><circle cx="44.6" cy="36" r="2.4"/><circle cx="59.9" cy="36" r="2.4"/><circle cx="75.2" cy="36" r="2.4"/><circle cx="90.5" cy="36" r="2.4"/><circle cx="105.8" cy="36" r="2.4"/><circle cx="14.0" cy="52" r="2.4"/><circle cx="29.3" cy="52" r="2.4"/><circle cx="44.6" cy="52" r="2.4"/><circle cx="59.9" cy="52" r="2.4"/><circle cx="75.2" cy="52" r="2.4"/><circle cx="90.5" cy="52" r="2.4"/><circle cx="105.8" cy="52" r="2.4"/><circle cx="14.0" cy="84" r="2.4"/><circle cx="29.3" cy="84" r="2.4"/><circle cx="44.6" cy="84" r="2.4"/><circle cx="59.9" cy="84" r="2.4"/><circle cx="75.2" cy="84" r="2.4"/><circle cx="90.5" cy="84" r="2.4"/><circle cx="105.8" cy="84" r="2.4"/><circle cx="14.0" cy="100" r="2.4"/><circle cx="29.3" cy="100" r="2.4"/><circle cx="44.6" cy="100" r="2.4"/><circle cx="59.9" cy="100" r="2.4"/><circle cx="75.2" cy="100" r="2.4"/><circle cx="90.5" cy="100" r="2.4"/><circle cx="105.8" cy="100" r="2.4"/></g><rect x="6" y="60" width="108" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14.0" cy="72" r="3.5"/><circle cx="29.3" cy="72" r="3.5"/><circle cx="44.6" cy="72" r="3.5"/><circle cx="59.9" cy="72" r="3.5"/><circle cx="75.2" cy="72" r="3.5"/><circle cx="90.5" cy="72" r="2.4"/><circle cx="105.8" cy="72" r="2.4"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Spreadsheet recaps</b><b>Sunday catch-up</b></div>
           </a>
-          <a class="slc" href="/blog-callouts">
+          <a class="slc reveal" href="/blog-callouts">
             <div class="top"><div class="k">Spot</div><h3>Callouts</h3><p class="d">Your history gets scanned for patterns worth a second look, with something to try.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="60" cy="60" r="52" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="10" fill="currentColor"/><path d="M60 60 100 22" stroke-linecap="round"/><circle cx="100" cy="22" r="4" fill="currentColor"/></svg></div>
             <div class="rep"><span>Replaces</span><b>Pivot tables</b><b>Gut feel</b></div>
@@ -328,36 +331,14 @@
       </div>
     </section>
 
-    <!--
-      TESTIMONIALS LIST (folk "Loved by" style).
-      TEST BRANCH ONLY: rows 2-5 are SAMPLE quotes written for layout testing.
-      They are not real customers. Replace them with real quotes (verbatim, with
-      permission) before this section goes to main, and remove the .sample-note line.
-      Initial tile colours to rotate: blue-50, violet-200, amber-100, green-100, rose-200, cyan-200.
-    -->
+    <!-- Testimonials. Real quotes only: verbatim, with permission.
+         Tile colours to rotate: blue-50, violet-200, amber-100, green-100, rose-200, cyan-200. -->
     <section class="loved">
       <div class="w">
         <h2 class="reveal">Loved by traders</h2>
-        <p class="sample-note muted">Sample quotes for layout testing. Only Niklas is a real user.</p>
         <div class="tm reveal">
           <blockquote>"I used to rush to short every dip. Once I saw the patterns costing me money, I cut them out. P&amp;L's better and there's a lot less stress. Fear and FOMO are basically gone now."</blockquote>
           <div class="by"><i style="background:var(--violet-200)">N</i><div><b>Niklas</b><span class="muted">CoTrader user</span></div></div>
-        </div>
-        <div class="tm reveal">
-          <blockquote>"I had a folder of chart screenshots I never opened again. Now every closed trade already has its chart with my fills on it, so I just look."</blockquote>
-          <div class="by"><i style="background:var(--blue-50)">M</i><div><b>Marco</b><span class="muted">Swing trader · US stocks</span></div></div>
-        </div>
-        <div class="tm reveal">
-          <blockquote>"Sunday used to mean two hours in a spreadsheet. The Weekly Review is ready when I sit down, and I spend that time writing about the week instead."</blockquote>
-          <div class="by"><i style="background:var(--amber-100)">S</i><div><b>Sofia</b><span class="muted">Day trader · options</span></div></div>
-        </div>
-        <div class="tm reveal">
-          <blockquote>"The Mondays callout stung. Six trades, all red, and I'd never noticed the pattern. I sit out the open on Mondays now."</blockquote>
-          <div class="by"><i style="background:var(--green-100)">J</i><div><b>James</b><span class="muted">Day trader · futures</span></div></div>
-        </div>
-        <div class="tm reveal">
-          <blockquote>"Seeing 37% captured on a trade I called a win changed how I think about exits. I hold the good ones longer and check my capture every week."</blockquote>
-          <div class="by"><i style="background:var(--rose-200)">L</i><div><b>Lena</b><span class="muted">Swing trader · ETFs</span></div></div>
         </div>
       </div>
     </section>
@@ -429,9 +410,11 @@
 
   <script>
     // ─── Load housekeeping ─────────────────────────────────────────────
-    if (window.location.hash) history.replaceState(null, '', window.location.pathname);
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('load', () => window.scrollTo(0, 0));
+    // Start at the top, unless the link points at a section (e.g. /#plans from the FAQ).
+    if (!window.location.hash) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.addEventListener('load', () => window.scrollTo(0, 0));
+    }
 
     // ─── Mobile hamburger menu ─────────────────────────────────────────
     (function initMobileMenu() {
