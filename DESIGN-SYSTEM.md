@@ -3,6 +3,16 @@
 What the site actually ships, across all 16 pages. Last checked 2026-12-27.
 If this file and the CSS disagree, the CSS wins: fix this file.
 
+## Design inspiration
+
+The current design is modelled on the landing page of **Folk** (the CRM): https://www.folk.app/,
+found through Toolfolio. We borrowed the page structure and feel; the copy, data and colour palette
+are our own. Started in commit `e157347`, merged to the whole site on 2026-11-29. That's where the
+names `folk.css` and `folk.js` come from.
+
+Other directions tried the same day and not used, each still on its own branch:
+`landing-family` (family.co), `landing-steep` (steep.app), `landing-fold`, `landing-vesto`.
+
 ## How the files fit together
 
 There is no build step. Vercel serves the committed files as they are.
@@ -74,7 +84,7 @@ Small labels on inner pages use the system monospace font inside `[ brackets ]`.
 
 | Element | Size | Weight |
 |---|---|---|
-| Homepage H1 | `clamp(40px, 6.4vw, 78px)` | 600 |
+| Homepage H1 | `clamp(35px, 6.4vw, 78px)` | 600 |
 | Inner page H1 | `clamp(44px, 7vw, 84px)` | 600 |
 | Blog post H1 | `clamp(36px, 5.6vw, 64px)` | 600 |
 | Homepage section H2 | `clamp(32px, 4.6vw, 54px)` to `clamp(36px, 5.4vw, 64px)` | 600 |

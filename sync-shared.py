@@ -99,7 +99,7 @@ def build_footer(how_it_works_href, legal_current):
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 CoTrader 3000. All rights reserved.</span>
+        <span>&copy; 2027 CoTrader 3000. All rights reserved.</span>
         <span class="footer-bottom-links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

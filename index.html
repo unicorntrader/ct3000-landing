@@ -46,7 +46,7 @@
     .pos { color: var(--green-700); font-weight: 600; } .neg { color: var(--red-600); font-weight: 600; } .muted { color: var(--gray-500); }
 
     .hero { text-align: center; padding-bottom: clamp(48px, 6vw, 80px); }
-    .hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 600; line-height: 1.02; max-width: 13em; margin: 0 auto; }
+    .hero h1 { text-wrap: balance; font-size: clamp(35px, 6.4vw, 78px); font-weight: 600; line-height: 1.02; max-width: 13em; margin: 0 auto; }
     .hero p { font-size: clamp(17px, 1.6vw, 19px); max-width: 520px; margin: 20px auto 28px; text-wrap: balance; }
     .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .hero .price { font-size: 14px; color: var(--gray-600); margin: 16px auto 0; }
@@ -69,11 +69,24 @@
     .cov h2 { text-align: center; font-size: clamp(32px, 4.6vw, 54px); font-weight: 600; margin-bottom: 40px; }
     .cov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .cv { border-radius: 20px; padding: 22px; min-height: 168px; gap: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .3s; }
-    .cv:hover { transform: translateY(-4px); }
     .cv h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
     .cv p { font-size: 14px; }
     .cv .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--white); display: grid; place-items: center; color: var(--ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent); }
     .cv .ico svg { width: 22px; height: 22px; }
+    /* Three across: keeps Missed right beside Capture. Two across, the HTML order already does. */
+    @media (min-width: 861px) { .cv:nth-child(2), .cv:nth-child(n+5) { order: 1; } }
+    /* Hover: the card turns dark and its text swaps for one short line. Mouse only, so phones keep the plain card. */
+    .cv { position: relative; overflow: hidden; }
+    .cv::before { content: ''; position: absolute; inset: 0; background: var(--ink); opacity: 0; transition: opacity .3s; }
+    .cv > * { position: relative; }
+    .cv > div { transition: opacity .2s, transform .3s; }
+    .cv .snap { position: absolute; left: 22px; right: 22px; bottom: 20px; color: var(--white); font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; opacity: 0; transform: translateY(14px); transition: opacity .15s, transform .4s cubic-bezier(.2,.8,.2,1); }
+    @media (hover: hover) {
+      .cv:hover::before { opacity: 1; }
+      .cv:hover > div { opacity: 0; transform: translateY(-8px); transition-duration: .12s, .3s; }
+      .cv:hover .snap { opacity: 1; transform: none; transition-delay: .12s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cv::before, .cv > div, .cv .snap { transition: none; } }
     @media (max-width: 860px) { .cov-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .cov-grid { gap: 10px; } .cv { padding: 16px; gap: 18px; min-height: 0; border-radius: 16px; } .cv .ico { width: 38px; height: 38px; } .cv h3 { font-size: 17px; } }
 
@@ -111,9 +124,11 @@
     .slc .d { font-size: 14px; color: var(--gray-600); margin-top: 8px; line-height: 1.45; }
     .slc .art { flex: 1; display: grid; place-items: center; padding: 26px 18px; min-height: 200px; color: var(--ink); }
     .slc .art svg { width: 120px; height: 120px; overflow: visible; }
-    .slc .rep { border-top: 1px solid var(--gray-300); padding: 12px 18px; font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; align-content: flex-start; min-height: 66px; }
-    .slc .rep span { color: var(--gray-600); margin-right: 2px; }
-    .slc .rep b { font-weight: 500; background: var(--white); border: 1px solid var(--gray-200); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+    /* The point of this section: the chores you can drop */
+    .slc .rep { border-top: 1px solid var(--gray-300); padding: 16px 18px 20px; background: var(--gray-50); }
+    .slc .rep span { display: block; font-size: 13px; font-weight: 500; color: var(--gray-600); margin-bottom: 6px; }
+    .slc .rep b { display: block; font-size: 16px; font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+    .slc .rep b::before { content: '✕' / ''; color: var(--red-600); font-size: 13px; font-weight: 700; margin-right: 7px; }
     .slc:nth-child(1):hover, .slc:nth-child(1).on { background: var(--blue-50); }
     .slc:nth-child(2):hover { background: var(--violet-200); }
     .slc:nth-child(3):hover { background: var(--amber-100); }
@@ -127,7 +142,7 @@
       .slc { grid-row: auto; grid-template-columns: 1fr 96px; grid-template-rows: auto auto; }
       .slc .top { padding: 18px 0 16px 18px; }
       .slc .art { min-height: 0; padding: 12px; } .slc .art svg { width: 64px; height: 64px; }
-      .slc .rep { grid-column: 1 / -1; min-height: 0; border-top: 0; padding: 0 18px 16px; }
+      .slc .rep { grid-column: 1 / -1; padding: 12px 18px 16px; }
     }
     @media (max-width: 560px) { section { padding: 56px 0; } .stack { padding-top: 0; } .cov { padding-top: 24px !important; } }
 
@@ -239,12 +254,12 @@
       <div class="w">
         <h2 class="reveal">All your journal needs, covered</h2>
         <div class="cov-grid">
-          <div class="cv reveal" style="background:var(--blue-50)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span><div><h3>IBKR sync</h3><p>Every fill, matched into a trade.</p></div></div>
-          <div class="cv reveal" style="background:var(--violet-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span><div><h3>Trade plans</h3><p>Entry, stop, target, size. Live R:R.</p></div></div>
-          <div class="cv reveal" style="background:var(--amber-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><div><h3>Capture</h3><p>How much of the move you kept.</p></div></div>
-          <div class="cv reveal" style="background:var(--green-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><div><h3>Journal</h3><p>One scannable table, with charts and notes.</p></div></div>
-          <div class="cv reveal" style="background:var(--rose-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span><div><h3>Callouts</h3><p>Eleven pattern checks on your own trades.</p></div></div>
-          <div class="cv reveal" style="background:var(--cyan-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></span><div><h3>Weekly review</h3><p>Numbers beside notes. Saves as you type.</p></div></div>
+          <div class="cv reveal" style="background:var(--blue-50)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span><div><h3>IBKR sync</h3><p>Every fill, matched into a trade.</p></div><span class="snap" aria-hidden="true">Never type in a trade again.</span></div>
+          <div class="cv reveal" style="background:var(--violet-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></span><div><h3>Trade plans</h3><p>Entry, stop, target, size. Live R:R.</p></div><span class="snap" aria-hidden="true">Set your stop before you’re in the trade.</span></div>
+          <div class="cv reveal" style="background:var(--amber-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><div><h3>Capture</h3><p>How much of the move you kept.</p></div><span class="snap" aria-hidden="true">You caught 37% of that move.</span></div>
+          <div class="cv reveal" style="background:var(--green-100)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3.3"/><path d="m9 15 6-6m-4.5 0H15v4.5"/></svg></span><div><h3>Missed</h3><p>The trades you didn’t take, priced.</p></div><span class="snap" aria-hidden="true">The one you skipped made $400.</span></div>
+          <div class="cv reveal" style="background:var(--rose-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.2v.3"/></svg></span><div><h3>Callouts</h3><p>Eleven pattern checks on your own trades.</p></div><span class="snap" aria-hidden="true">You lose the most on Mondays.</span></div>
+          <div class="cv reveal" style="background:var(--cyan-200)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></span><div><h3>Weekly review</h3><p>Numbers beside notes. Saves as you type.</p></div><span class="snap" aria-hidden="true">Your whole week on one page.</span></div>
         </div>
       </div>
     </section>
@@ -335,7 +350,7 @@
           <a class="slc reveal" href="/blog-callouts">
             <div class="top"><div class="k">Spot</div><h3>Callouts</h3><p class="d">Your history gets scanned for patterns worth a second look, with something to try.</p><span class="go">Read the guide →</span></div>
             <div class="art"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="60" cy="60" r="52" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="24"/><circle cx="60" cy="60" r="10" fill="currentColor"/><path d="M60 60 100 22" stroke-linecap="round"/><circle cx="100" cy="22" r="4" fill="currentColor"/></svg></div>
-            <div class="rep"><span>Replaces</span><b>Pivot tables</b><b>Gut feel</b></div>
+            <div class="rep"><span>Replaces</span><b>Hunting for patterns</b><b>Gut feel</b></div>
           </a>
         </div>
       </div>
@@ -409,7 +424,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 CoTrader 3000. All rights reserved.</span>
+        <span>&copy; 2027 CoTrader 3000. All rights reserved.</span>
         <span class="footer-bottom-links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
