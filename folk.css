@@ -158,6 +158,8 @@ body { background: var(--white) !important; }
 .mentorship-pillar:nth-child(2):hover { background: var(--amber-100); }
 .mentorship-pillar:nth-child(3):hover { background: var(--green-100); }
 .mentorship-pillar:nth-child(4):hover { background: var(--rose-200); }
+/* The icon files have a white background; multiply lets the hover colour through. */
+.mentorship-pillar img { mix-blend-mode: multiply; }
 .mentorship-pillar h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
 .mentorship-blog-link {
   background: var(--white) !important; border: 1px solid var(--gray-300) !important; border-radius: 999px !important;
